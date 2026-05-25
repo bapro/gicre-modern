@@ -1,0 +1,75 @@
+# ==========================
+# DOSSIERS A IGNORER
+# ==========================
+
+gicre-frontend-original/
+
+# ==========================
+# NODE / NEXTJS
+# ==========================
+
+**/node_modules/
+**/.next/
+**/out/
+**/dist/
+
+# Logs
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# Environnement
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.production.local
+
+# Cache
+**/.turbo/
+**/.cache/
+
+# ==========================
+# LARAVEL
+# ==========================
+
+**/vendor/
+**/.env
+**/storage/*.key
+**/bootstrap/cache/*.php
+
+# Logs Laravel
+**/storage/logs/*
+!**/storage/logs/.gitignore
+
+# Cache Laravel
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+
+# ==========================
+# IDE / SYSTEME
+# ==========================
+
+.vscode/
+.idea/
+
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
+
+# ==========================
+# FICHIERS TEMPORAIRES
+# ==========================
+
+*.tmp
+*.log
+*.bak

@@ -1,0 +1,68 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+   public function up(): void
+    {
+        Schema::create('appointments', function (Blueprint $table) {
+            $table->id();
+
+            // patient
+            $table->foreignId('patient_id');
+
+            // doctor assigned
+            $table->foreignId('doctor_id')
+                ->constrained('users')
+                ->onDelete('cascade');
+
+            // center
+            $table->foreignId('center_id')
+                ->constrained('medical_centers')
+                ->onDelete('cascade');
+
+            // who created appointment
+            $table->foreignId('created_by')
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
+
+            $table->date('appointment_date');
+
+            $table->time('appointment_time');
+
+            $table->integer('appointment_number')->nullable();
+
+            $table->text('reason')->nullable();
+
+            $table->enum('status', [
+                'scheduled',
+                'confirmed',
+                'completed',
+                'cancelled',
+                'no_show'
+            ])->default('scheduled');
+
+            $table->boolean('created_by_patient')->default(false);
+
+            // google calendar
+            $table->string('google_event_id')->nullable();
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('appointments');
+    }
+};
