@@ -121,4 +121,21 @@ public function showByDoctorAndCenter($doctorId, $centerId)
     ]);
 }
 
+
+public function myCenters()
+{
+    $doctor = auth()->user();
+
+    return response()->json(
+        $doctor->centers()
+            ->select(
+                'medical_centers.id',
+                'medical_centers.name',
+                'medical_centers.address',
+                'medical_centers.phone'
+            )
+            ->get()
+    );
+}
+
 }

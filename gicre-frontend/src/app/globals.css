@@ -155,3 +155,57 @@
 html {
   font-size: 17px;
 }
+
+
+
+.gicre-calendar {
+  width: 100%;
+}
+
+.gicre-calendar .rdp-months {
+  width: 100%;
+}
+
+.gicre-calendar .rdp-month {
+  width: 100%;
+}
+
+.gicre-calendar .rdp-table {
+  width: 100%;
+}
+
+.gicre-calendar .rdp-day {
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.gicre-available-day {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #93c5fd !important;
+}
+
+.gicre-calendar .rdp-day_selected {
+  background: #1d4ed8 !important;
+  color: white !important;
+}
+
+.gicre-calendar .rdp-day_disabled {
+  opacity: 0.25;
+}
+
+.gicre-past-available-day {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #93c5fd !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.gicre-appointment-day {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #22c55e !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}

@@ -79,8 +79,12 @@ export function DoctorScheduleDialog({
 
           setEndDate(data.end_date || "");
         }
-      } catch (error) {
-        console.log("No existing schedule");
+      } catch (error: any) {
+        console.error("Schedule error:", error.response?.data || error);
+
+        toast.error(
+          error.response?.data?.message || "Error al crear la agenda",
+        );
       } finally {
         setLoadingSchedule(false);
       }
@@ -135,19 +139,17 @@ export function DoctorScheduleDialog({
 
       if (scheduleId) {
         await doctorScheduleService.update(scheduleId, payload);
-
         toast.success("Agenda actualizada correctamente");
       } else {
         await doctorScheduleService.create(payload);
-
         toast.success("Agenda creada correctamente");
       }
 
-      toast.success("Agenda creada correctamente");
       onOpenChange(false);
-    } catch (error) {
-      console.error(error);
-      toast.error("Error al crear la agenda");
+    } catch (error: any) {
+      console.error("Schedule error:", error.response?.data || error);
+
+      toast.error(error.response?.data?.message || "Error al crear la agenda");
     } finally {
       setLoading(false);
     }

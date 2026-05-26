@@ -16,4 +16,9 @@ export const usersService = {
     const response = await api.put(`/users/${id}`, data);
     return response.data;
   },
+
+  async getAll() {
+    const response = await api.get("/users");
+    return response.data;
+  },
 };

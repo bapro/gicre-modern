@@ -83,6 +83,7 @@ class PatientController extends Controller
             'nationality' => 'nullable|string|max:100',
             'insurance_company_id' => 'nullable|exists:insurance_companies,id',
             'insurance_plan_id' => 'nullable|integer',
+            'affiliation_type' => 'nullable|in:titular,dependent',
             'insurance_affiliation_number' => 'nullable|string|max:100',
             'province_id' => 'nullable|integer',
             'municipality_id' => 'nullable|integer',

@@ -20,9 +20,19 @@ class AppointmentController extends Controller
             'doctor_id' => 'required|exists:users,id',
             'center_id' => 'required|exists:medical_centers,id',
             'appointment_date' => 'required|date',
-            'appointment_time' => 'required',
+            'appointment_time' => 'nullable',
             'reason' => 'nullable|string'
         ]);
+
+        $exists = Appointment::where('patient_id', $data['patient_id'])
+    ->whereDate('appointment_date', $data['appointment_date'])
+    ->exists();
+
+        if ($exists) {
+            return response()->json([
+                'message' => 'Este paciente ya tiene una cita registrada para esta fecha.'
+            ], 422);
+        }
 
         $appointment = $this->service->create($data);
 
@@ -65,4 +75,20 @@ class AppointmentController extends Controller
                 })
         ]);
     }
+
+
+public function byPatient($patientId)
+{
+    $appointments = Appointment::with([
+            'creator:id,name,email'
+        ])
+        ->where('patient_id', $patientId)
+        ->orderBy('appointment_date')
+        ->orderBy('appointment_time')
+        ->get();
+
+    return response()->json($appointments);
+}
+
+
 }

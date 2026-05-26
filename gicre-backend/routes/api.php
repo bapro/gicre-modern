@@ -10,6 +10,9 @@ use App\Http\Controllers\Api\PatientController;
 use App\Http\Controllers\Api\SpecialtyController;
 use App\Http\Controllers\Api\InsuranceCompanyController;
 use App\Http\Controllers\Api\ExequaturController;
+use App\Http\Controllers\Api\PatientSearchController;
+use App\Http\Controllers\Api\InsurancePlanController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -28,6 +31,15 @@ Route::post('/login', [AuthController::class, 'login']);
 
 
 Route::middleware('auth:sanctum')->group(function () {
+// Doctor's centers (available to doctors and super admins)
+Route::get('/doctor/me/centers',[DoctorScheduleController::class, 'myCenters']);
+// Doctor's schedules (available to doctors)
+ Route::get('/doctor-schedules/doctor/{doctorId}/center/{centerId}', [DoctorScheduleController::class, 'showByDoctorAndCenter']);
+
+// Patient search by cedula (available to all authenticated users)
+Route::get('/patients/search/cedula/{cedula}', [PatientSearchController::class, 'searchByCedula']);
+// insurance plans (read-only for all authenticated users)
+Route::get('/insurance-plans', [InsurancePlanController::class, 'index']);
 // exequaturs search (available to all authenticated users)
 Route::get('/exequaturs/search', [ExequaturController::class,'search']);
 
@@ -49,7 +61,7 @@ Route::get('/exequaturs/search', [ExequaturController::class,'search']);
 
     Route::post('/appointments', [AppointmentController::class, 'store']);
     Route::get('/calendar/appointments', [AppointmentController::class, 'calendar']);
-
+    Route::get('/patients/{patient}/appointments', [AppointmentController::class, 'byPatient']);  
      /*
     |--------------------------------------------------------------------------
     | CENTERS (read access for all authenticated users)
@@ -68,6 +80,16 @@ Route::get('/exequaturs/search', [ExequaturController::class,'search']);
   // insurance companies (read-only for all authenticated users)
     Route::get('/insurance-companies', [InsuranceCompanyController::class,'index']);
     Route::get('/insurance-companies/{id}', [InsuranceCompanyController::class,'show']);
+
+     /*
+    |--------------------------------------------------------------------------
+    | DOCTOR SCHEDULES
+    |--------------------------------------------------------------------------
+    */
+
+    Route::post('/doctor-schedules', [DoctorScheduleController::class, 'store']);
+    Route::put('/doctor-schedules/{id}', [DoctorScheduleController::class, 'update']);
+    Route::delete('/doctor-schedules/{id}', [DoctorScheduleController::class, 'destroy']);
 });
 
 /*
@@ -96,17 +118,8 @@ Route::middleware(['auth:sanctum', 'role:super_admin'])->group(function () {
     Route::delete('/centers/{id}', [MedicalCenterController::class, 'destroy']);
     Route::post('/centers/{id}/insurances',[MedicalCenterController::class, 'attachInsurance']);
 
-     /*
-    |--------------------------------------------------------------------------
-    | DOCTOR SCHEDULES
-    |--------------------------------------------------------------------------
-    */
-
-    Route::post('/doctor-schedules', [DoctorScheduleController::class, 'store']);
-    Route::put('/doctor-schedules/{id}', [DoctorScheduleController::class, 'update']);
-    Route::delete('/doctor-schedules/{id}', [DoctorScheduleController::class, 'destroy']);
-    Route::get('/doctor-schedules/doctor/{doctorId}/center/{centerId}', [DoctorScheduleController::class, 'showByDoctorAndCenter']);
-
+    
+   
     /* SPECIALTIES MANAGEMENT */
       Route::post('/specialties', [SpecialtyController::class, 'store']);
       Route::put('/specialties/{id}', [SpecialtyController::class, 'update']);

@@ -21,7 +21,7 @@ import {
 
 const sidebarItems = [
   { href: "/dashboard", label: "Inicio", icon: LayoutDashboard },
-  { href: "/dashboard/users/create", label: "Usuarios", icon: UsersRound },
+  { href: "/dashboard/users", label: "Usuarios", icon: UsersRound },
   { href: "/dashboard/patients", label: "Pacientes", icon: Stethoscope },
 ];
 
